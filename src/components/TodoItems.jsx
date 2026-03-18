@@ -1,6 +1,4 @@
-import React from 'react'
-
-const TodoItems = ({ todoItems }) => {
+const TodoItems = ({ todoItems, onDeleteItem }) => {
   return (
     <>
       {todoItems.map((item, index) => (
@@ -9,13 +7,18 @@ const TodoItems = ({ todoItems }) => {
             <div className="col-5">{item.name}</div>
             <div className="col-4">{item.date}</div>
             <div className="col-3">
-              <button className="btn btn-danger w-75">Delete</button>
+              <button
+                className="btn btn-danger w-75"
+                onClick={() => onDeleteItem(index)}
+              >
+                Delete
+              </button>
             </div>
           </div>
         </div>
       ))}
     </>
-  )
-}
+  );
+};
 
-export default TodoItems
+export default TodoItems;

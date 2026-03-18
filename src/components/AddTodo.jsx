@@ -6,6 +6,11 @@ const AddTodo = ({ onNewItem }) => {
   const [dueDate, setDueDate] = useState("")
 
   const handleAddButtonClick = () => {
+
+     if (!todoName || !dueDate) {
+    alert("Please enter todo and date");
+    return;
+  }
     onNewItem(todoName, dueDate)
     setTodoName("")
     setDueDate("")

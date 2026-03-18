@@ -19,7 +19,12 @@ function App() {
 
     setTodoItems(newTodoItems);
   };
-
+  const handleDeleteItem = (indexToDelete) => {
+  const newTodoItems = todoItems.filter(
+    (item, index) => index !== indexToDelete
+  );
+  setTodoItems(newTodoItems);
+};
   useEffect(() => {
     localStorage.setItem("todos", JSON.stringify(todoItems));
   }, [todoItems]);
@@ -28,8 +33,11 @@ function App() {
     <>
       <center className='bg-success w-50 mx-auto py-3'>
         <AppName />
-        <AddTodo onNewItem={handleNewItem} />
-        <TodoItems todoItems={todoItems}/>
+        <AddTodo onNewItem={handleNewItem}/>
+        <TodoItems
+          todoItems={todoItems}
+          onDeleteItem={handleDeleteItem}
+        />
       </center>
     </>
   )
