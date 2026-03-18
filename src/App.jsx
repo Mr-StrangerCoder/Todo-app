@@ -5,7 +5,6 @@ import AppName from './components/AppName'
 import TodoItems from './components/TodoItems'
 
 function App() {
-
   const [todoItems, setTodoItems] = useState(() => {
     const savedTodos = localStorage.getItem("todos");
     return savedTodos ? JSON.parse(savedTodos) : [];
@@ -14,17 +13,25 @@ function App() {
   const handleNewItem = (itemName, itemDate) => {
     const newTodoItems = [
       ...todoItems,
-      { name: itemName, date: itemDate }
+      { name: itemName, date: itemDate, completed: false }
     ];
-
     setTodoItems(newTodoItems);
   };
+
   const handleDeleteItem = (indexToDelete) => {
-  const newTodoItems = todoItems.filter(
-    (item, index) => index !== indexToDelete
-  );
-  setTodoItems(newTodoItems);
-};
+    const newTodoItems = todoItems.filter(
+      (item, index) => index !== indexToDelete
+    );
+    setTodoItems(newTodoItems);
+  };
+
+  const handleToggleComplete = (indexToToggle) => {
+    const newTodoItems = todoItems.map((item, index) =>
+      index === indexToToggle ? { ...item, completed: !item.completed } : item
+    );
+    setTodoItems(newTodoItems);
+  };
+
   useEffect(() => {
     localStorage.setItem("todos", JSON.stringify(todoItems));
   }, [todoItems]);
@@ -33,14 +40,15 @@ function App() {
     <>
       <center className='bg-success w-50 mx-auto py-3'>
         <AppName />
-        <AddTodo onNewItem={handleNewItem}/>
+        <AddTodo onNewItem={handleNewItem} />
         <TodoItems
           todoItems={todoItems}
           onDeleteItem={handleDeleteItem}
+          onToggleComplete={handleToggleComplete}
         />
       </center>
     </>
-  )
+  );
 }
 
-export default App
+export default App;
